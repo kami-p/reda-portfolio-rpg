@@ -30,6 +30,7 @@ function contactPage() {
   if (C.cv) choices.push({ label: 'VIEW CV', fn: () => { openUrl(C.cv); again(); } });
   if (C.email) choices.push({ label: 'EMAIL', fn: () => { openContact('mailto:' + C.email); again(); } });
   if (C.phone) choices.push({ label: 'CALL', fn: () => { openContact('tel:' + C.phone.replace(/\s+/g, '')); again(); } });
+  if (C.linkedin) choices.push({ label: 'LINKEDIN', fn: () => { openUrl(C.linkedin); again(); } });
   if (C.github) choices.push({ label: 'GITHUB', fn: () => { openUrl(C.github); again(); } });
   choices.push({ label: 'CLOSE', fn: null });
   const lines = [C.email && `* EMAIL: ${C.email}`, C.phone && `* PHONE: ${C.phone}`].filter(Boolean);

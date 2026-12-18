@@ -106,7 +106,7 @@ No bundler or local server is needed, and the game also runs straight from `file
 espacenet: { report: 'assets/reports/RAPPORT_DE_STAGE.pdf', repo: 'https://github.com/kami-p/Orange', website: '' },
 ```
 
-**CV & contact**: `js/03-bosses.js` → `CONTACT` (email, phone, GitHub, CV path). An empty
+**CV & contact**: `js/03-bosses.js` → `CONTACT` (email, phone, LinkedIn, GitHub, CV path). An empty
 value hides its button. To update the CV, replace `assets/cv/CV_Laaouj_Mohamed_Reda.pdf`.
 
 **About Me & exhibits**: `js/07-trophy-room.js` → `EXHIBITS` and the `about` node in `TROPHY_NODES`.
@@ -120,7 +120,7 @@ value hides its button. To update the CV, replace `assets/cv/CV_Laaouj_Mohamed_R
 **Mohamed Reda LAAOUJ**: Computer Science & AI engineering student at ESIAI Oujda (2026 – present);
 DUT Web Design & Digital Marketing, EST Oujda (Université Mohammed Premier), 2024–2026.
 
-📄 [CV](assets/cv/CV_Laaouj_Mohamed_Reda.pdf) · ✉️ reda0684002300@gmail.com · [GitHub](https://github.com/kami-p)
+📄 [CV](assets/cv/CV_Laaouj_Mohamed_Reda.pdf) · ✉️ reda0684002300@gmail.com · [LinkedIn](https://www.linkedin.com/in/reda0108) · [GitHub](https://github.com/kami-p)
 
 ## Credits
 

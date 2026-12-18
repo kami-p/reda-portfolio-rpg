@@ -141,6 +141,7 @@ const CONTACT = {
   email: 'reda0684002300@gmail.com',
   phone: '+212 6 84 00 23 00',
   github: 'https://github.com/kami-p',
+  linkedin: 'https://www.linkedin.com/in/reda0108',
   cv: 'assets/cv/CV_Laaouj_Mohamed_Reda.pdf'
 };
 

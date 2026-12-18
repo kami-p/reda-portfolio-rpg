@@ -109,16 +109,6 @@ espacenet: { report: 'assets/reports/RAPPORT_DE_STAGE.pdf', repo: 'https://githu
 
 **Reset your save**: clear the `reda_portfolio_rpg_v2` key in the browser's localStorage.
 
-## ➕ Adding ACT 2
-
-Everything chapter-related is driven by the `ACTS` table in `js/02-save.js`:
-
-1. Add the new bosses to `BOSSES` / `PATTERNS`, their links to `PROJECT_LINKS`, their trophies to `EXHIBITS`.
-2. List the new boss ids in `ACTS[1].bosses` and fill in the subtitle.
-3. Write `ACTS[1].onEnter()` (e.g. move the player into a new ESAI hall) and set `status: 'open'`.
-
-The title-screen button and the sealed Trophy Room door unlock automatically.
-
 ---
 
 ## 👤 Author

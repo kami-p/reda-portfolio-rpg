@@ -42,7 +42,7 @@ No framework, no build step, no dependencies.
 ### ACT 2 — ESAI OUJDA *(coming soon)*
 
 The chapter structure is ready: a sealed ACT 2 door waits in the Trophy Room, and the title screen
-already lists the chapter. See [Adding ACT 2](#-adding-act-2).
+already lists the chapter.
 
 ### Features
 

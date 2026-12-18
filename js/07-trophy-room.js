@@ -22,6 +22,20 @@ function linksPage(id) {
   choices.push({ label: 'CLOSE', fn: null });
   return { text: '* Dig deeper? (Links open in a new tab.)', choices };
 }
+// Contact card: CV + email / phone / GitHub buttons (re-shown after each click).
+function openContact(url) { window.location.href = url; } // mailto:/tel: hand off to the mail or phone app
+function contactPage() {
+  const C = CONTACT, choices = [];
+  const again = () => owTalk([contactPage()]);
+  if (C.cv) choices.push({ label: 'VIEW CV', fn: () => { openUrl(C.cv); again(); } });
+  if (C.email) choices.push({ label: 'EMAIL', fn: () => { openContact('mailto:' + C.email); again(); } });
+  if (C.phone) choices.push({ label: 'CALL', fn: () => { openContact('tel:' + C.phone.replace(/\s+/g, '')); again(); } });
+  if (C.github) choices.push({ label: 'GITHUB', fn: () => { openUrl(C.github); again(); } });
+  choices.push({ label: 'CLOSE', fn: null });
+  const lines = [C.email && `* EMAIL: ${C.email}`, C.phone && `* PHONE: ${C.phone}`].filter(Boolean);
+  return { text: lines.join('\n') || '* Get in touch?', choices };
+}
+
 const outcomeLine = (id) => saveState.outcomes[id] === 'spared'
   ? '* (A tiny heart is engraved on the base. You spared this one.)'
   : saveState.outcomes[id] === 'fought'
@@ -78,14 +92,25 @@ const TROPHY_NODES = [
     interact() {
       owTalk([
         '* A portrait of the developer.\n* The plaque reads: MOHAMED REDA LAAOUJ.',
-        '* DUT Web Design & Digital Marketing\n* EST Oujda, Université Mohammed Premier (2025–2026).',
-        '* Full-stack web developer and digital marketing student who builds responsive, database-driven web apps from scratch.',
-        '* Clean UI/UX, PHP/MySQL/AJAX architecture, technical SEO, and creative frontend engineering.',
-        '* FRONTEND: HTML5, CSS3 Flexbox/Grid, JavaScript (ES6+), Canvas 2D, Responsive UI.',
-        '* BACKEND & DB: PHP 7.4, MySQL, SQL, AJAX fetch(), PowerAMC (MCD/MLD), XAMPP & SFTP deploy.',
-        '* DESIGN & GROWTH: Adobe Illustrator, On-Page/Technical/Local SEO, Social Media Launch.',
+        '* Engineering student: Computer Science & AI\n* ESIAI Oujda (2026 – present).',
+        '* Before that: DUT Web Design & Digital Marketing\n* EST Oujda, Université Mohammed Premier (2024 – 2026).',
+        '* Full-stack web developer who builds responsive, dynamic web apps, from the database all the way to deployment.',
+        '* Experience: 3-month internship at Espacenet, an Orange Maroc agency.\n* Currently looking for an internship in Morocco.',
+        '* FRONTEND: HTML5, CSS3, Responsive UI, JavaScript (ES6+), Canvas 2D.',
+        '* BACKEND & DB: PHP, MySQL, SQL, AJAX. Data modeling with PowerAMC (MCD/MLD).',
+        '* DESIGN & MARKETING: Adobe Illustrator, SEO (on-page, technical, local), social media.',
+        '* TOOLS: VS Code, Git / GitHub, XAMPP.\n* LANGUAGES: Arabic (native), English (C1), French (B2).',
         `* NEXT CHAPTER: ${ACTS[1].title}.\n* New school, new projects. ACT 2 is coming soon.`,
-        '* The portrait seems to be waiting for something.\n* (An interview, maybe?)'
+        '* The portrait seems to be waiting for something.\n* (An interview, maybe?)',
+        contactPage()
+      ]);
+    } },
+  { id: 'cv', x: 420, y: 54, ix: 420, iy: 120, label: 'CV & CONTACT',
+    interact() {
+      owTalk([
+        '* A framed CV, hung with suspicious pride.\n* It has a black header. Very professional.',
+        '* "LAAOUJ MOHAMED REDA: Computer Science & AI engineering student, full-stack web developer."',
+        contactPage()
       ]);
     } },
   { id: 'fame', x: 130, y: 46, ix: 130, iy: 120, label: 'ACT 1 · EST OUJDA',
@@ -109,7 +134,8 @@ const TROPHY_NODES = [
     interact() {
       if (!talkOnce('qtrophy')) owTalk([
         Q('* You made it! Welcome to the Trophy Room.'),
-        Q('* Turns out the vault never held a CV. It held the projects themselves.'),
+        Q('* Turns out the vault was full of projects, not paperwork.'),
+        Q('* (Okay, there IS one CV. It\'s framed on the wall, next to the portrait.)'),
         Q('* Go inspect them. They love the attention.')
       ]);
       else owTalk([Q('* The ABOUT ME portrait is my favorite. Very handsome frame.'), Q('* The exit is behind you, if you want to visit the hall again.')]);
@@ -214,7 +240,24 @@ function drawTrophy(c, x, y, id, t) {
   if (saveState.outcomes[id] === 'spared') drawHeart(c, x, y - 96 + Math.sin(t / 300 + x) * 2, '#ff3366', 0.6);
 }
 
-// Sealed ACT 2 door (ESAI blue). Opens automatically once ACTS[1] is 'open'.
+// Framed CV on the wall (black header band, like the real one).
+function drawCvFrame(c, x, t) {
+  c.fillStyle = '#c9a227'; c.fillRect(x - 22, 22, 44, 62);
+  c.fillStyle = '#8a6d1a'; c.fillRect(x - 19, 25, 38, 56);
+  c.fillStyle = '#f4efe3'; c.fillRect(x - 16, 28, 32, 50);
+  c.fillStyle = '#111'; c.fillRect(x - 16, 28, 32, 9);
+  c.fillStyle = '#fff'; c.fillRect(x - 13, 31, 15, 2); c.fillRect(x - 13, 34, 9, 1);
+  for (let i = 0; i < 7; i++) {
+    c.fillStyle = i % 3 === 0 ? '#222' : '#777';
+    c.fillRect(x - 13, 41 + i * 5, i % 3 === 0 ? 10 : (i % 3 === 2 ? 18 : 26), 1);
+  }
+  const a = 0.2 + 0.2 * Math.sin(t / 500);
+  c.fillStyle = `rgba(255,255,255,${a})`; c.fillRect(x + 9, 30, 2, 12);
+  c.fillStyle = '#c9a227'; c.fillRect(x - 20, 88, 40, 8);
+  c.fillStyle = '#2a1a00'; c.font = '5px "Press Start 2P", monospace'; c.textAlign = 'center'; c.fillText('CV', x, 94);
+}
+
+// Sealed ACT 2 door (ESIAI blue). Opens automatically once ACTS[1] is 'open'.
 function drawAct2Door(c, x, t) {
   const open = actOpen(2);
   const pulse = 0.5 + 0.5 * Math.sin(t / 420);
@@ -258,6 +301,7 @@ function drawTrophyRoom(c, t) {
   c.fillStyle = '#c9a227'; c.fillRect(302, 90, 36, 8);
   c.fillStyle = '#2a1a00'; c.font = '5px "Press Start 2P", monospace'; c.textAlign = 'center'; c.fillText('ABOUT ME', 320, 96);
   drawAct2Door(c, 600, t);
+  drawCvFrame(c, 420, t);
   // chandeliers / spotlights
   [170, 320, 470].forEach((x, i) => {
     const y = x === 320 ? 214 : 236;

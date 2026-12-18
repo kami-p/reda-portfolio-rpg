@@ -135,6 +135,15 @@ const PROJECT_LINKS = {
   portfolio: { report: 'assets/reports/RAPPORT_PORTFOLIO_RPG.pdf', repo: '', website: '' }
 };
 
+/* Contact details + CV, shown in the Trophy Room (CV frame and About Me).
+   Empty value → that button is hidden. */
+const CONTACT = {
+  email: 'reda0684002300@gmail.com',
+  phone: '+212 6 84 00 23 00',
+  github: 'https://github.com/kami-p',
+  cv: 'assets/cv/CV_Laaouj_Mohamed_Reda.pdf'
+};
+
 const ITEMS = [
   { name: 'Atay (Mint Tea)', heal: 99, text: '* You drank the Atay. Sweet, minty, poured from way too high.' },
   { name: 'EST Coffee', heal: 10, text: '* You drank the EST Coffee. It tastes like 8 AM lectures.' },

@@ -31,7 +31,7 @@ No framework, no build step, no dependencies.
 
 ## 🎮 Content
 
-### ACT 1 — EST OUJDA *(DUT Web Design & Digital Marketing, 2025–2026)*
+### ACT 1 — EST OUJDA *(DUT Web Design & Digital Marketing, 2024–2026)*
 
 | # | Boss | Project | Links |
 |---|------|---------|-------|
@@ -39,7 +39,7 @@ No framework, no build step, no dependencies.
 | 2 | **ITISALAT** | Internship: web app for selling telecom products & services (Espacenet, Orange partner agency) | [Report](assets/reports/RAPPORT_DE_STAGE.pdf) · [Repo](https://github.com/kami-p/Orange) |
 | 3 | **SYS // THIS PORTFOLIO** | This game | [Report](assets/reports/RAPPORT_PORTFOLIO_RPG.pdf) · you're looking at it |
 
-### ACT 2 — ESAI OUJDA *(coming soon)*
+### ACT 2 — ESIAI OUJDA *(coming soon)*
 
 The chapter structure is ready: a sealed ACT 2 door waits in the Trophy Room, and the title screen
 already lists the chapter.
@@ -77,7 +77,7 @@ already lists the chapter.
 │   ├── 04-scenes.js            # Scene switching, title screen, chapter card, HUD
 │   ├── 05-typewriter.js        # Typewriter text effect
 │   ├── 06-overworld.js         # Dialogue system, NPCs, hall interactions
-│   ├── 07-trophy-room.js       # Trophy Room, exhibits, About Me, ACT 2 door
+│   ├── 07-trophy-room.js       # Trophy Room, exhibits, About Me, CV & contact, ACT 2 door
 │   ├── 08-overworld-render.js  # Overworld update + drawing (hall, doors, NPCs, player)
 │   ├── 09-transitions.js       # Battle transitions + boss 3 fakeout
 │   ├── 10-battle-ui.js         # Battle state machine, FIGHT/ACT/ITEM/MERCY
@@ -87,6 +87,7 @@ already lists the chapter.
 │   ├── 14-input.js             # Keyboard, mouse, touch
 │   └── 15-main.js              # Fixed-timestep main loop + boot
 └── assets/
+    ├── cv/                     # CV (PDF) opened from the Trophy Room
     └── reports/                # PDF reports opened from the game
 ```
 
@@ -105,6 +106,9 @@ No bundler or local server is needed, and the game also runs straight from `file
 espacenet: { report: 'assets/reports/RAPPORT_DE_STAGE.pdf', repo: 'https://github.com/kami-p/Orange', website: '' },
 ```
 
+**CV & contact**: `js/03-bosses.js` → `CONTACT` (email, phone, GitHub, CV path). An empty
+value hides its button. To update the CV, replace `assets/cv/CV_Laaouj_Mohamed_Reda.pdf`.
+
 **About Me & exhibits**: `js/07-trophy-room.js` → `EXHIBITS` and the `about` node in `TROPHY_NODES`.
 
 **Reset your save**: clear the `reda_portfolio_rpg_v2` key in the browser's localStorage.
@@ -113,7 +117,10 @@ espacenet: { report: 'assets/reports/RAPPORT_DE_STAGE.pdf', repo: 'https://githu
 
 ## 👤 Author
 
-**Mohamed Reda LAAOUJ**: DUT Web Design & Digital Marketing, EST Oujda (Université Mohammed Premier), 2025–2026.
+**Mohamed Reda LAAOUJ**: Computer Science & AI engineering student at ESIAI Oujda (2026 – present);
+DUT Web Design & Digital Marketing, EST Oujda (Université Mohammed Premier), 2024–2026.
+
+📄 [CV](assets/cv/CV_Laaouj_Mohamed_Reda.pdf) · ✉️ reda0684002300@gmail.com · [GitHub](https://github.com/kami-p)
 
 ## Credits
 

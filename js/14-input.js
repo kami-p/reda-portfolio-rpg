@@ -125,7 +125,7 @@ function toggleRecruiterMode() {
   goRoom('trophy', 320, 312, () => {
     if (!talkOnce('rskip')) owTalk([
       '* RECRUITER MODE: skipping straight to the good part.',
-      '* Welcome to the TROPHY ROOM. Every project is on display here, plus an ABOUT ME portrait.',
+      '* Welcome to the TROPHY ROOM. Every project is on display here, plus an ABOUT ME portrait and a framed CV with my contact info.',
       '* (Walk up to an exhibit and press Z to inspect it.)\n* (The bosses are still in the hall if you change your mind. Use the EXIT.)'
     ]);
   });

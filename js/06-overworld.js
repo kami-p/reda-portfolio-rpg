@@ -214,7 +214,7 @@ const OW_NODES = [
         SFX.victory();
         goRoom('trophy', 320, 312, () => {
           if (!talkOnce('trophy')) owTalk([
-            '* It isn\'t full of gold. It isn\'t full of CVs either.',
+            '* It isn\'t full of gold. (There\'s exactly one CV, framed on the wall.)',
             '* It\'s full of projects. Every one you met is on display.',
             '* Welcome to the TROPHY ROOM.\n* (Walk up to an exhibit and press Z to inspect it.)'
           ]);

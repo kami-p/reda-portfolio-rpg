@@ -7,7 +7,7 @@
    ======================================================================= */
 /* -----------------------------------------------------------------------
    ACTS (chapters). Every school = one ACT.
-   HOW TO ADD ACT 2 (ESAI OUJDA) LATER:
+   HOW TO ADD ACT 2 (ESIAI OUJDA) LATER:
      1. Add its bosses to BOSSES + PATTERNS (new ids, e.g. 'esai1').
      2. Add their links to PROJECT_LINKS and their trophies to EXHIBITS.
      3. List the boss ids in ACTS[1].bosses, fill in subtitle.
@@ -16,12 +16,12 @@
    from this table, so they unlock automatically.
    ----------------------------------------------------------------------- */
 const ACTS = [
-  { num: 1, title: 'EST OUJDA', subtitle: 'DUT Web Design & Digital Marketing · 2025–2026',
+  { num: 1, title: 'EST OUJDA', subtitle: 'DUT Web Design & Digital Marketing · 2024–2026',
     status: 'open', bosses: ['pizza', 'espacenet', 'portfolio'] },
-  { num: 2, title: 'ESAI OUJDA', subtitle: 'Next chapter · coming soon',
+  { num: 2, title: 'ESIAI OUJDA', subtitle: 'Engineering cycle · Computer Science & AI · coming soon',
     status: 'coming_soon', bosses: [], onEnter: null,
     teaser: [
-      '* A sealed door, humming with blue light.\n* The sign reads: "ACT 2 — ESAI OUJDA".',
+      '* A sealed door, humming with blue light.\n* The sign reads: "ACT 2 — ESIAI OUJDA".',
       '* Behind it you hear keyboards.\n* Lots of keyboards.\n* Someone is learning something new.',
       '* "UNDER CONSTRUCTION.\n*  New projects compiling...\n*  Come back soon."'
     ] }

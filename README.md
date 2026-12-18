@@ -14,7 +14,7 @@ No framework, no build step, no dependencies.
 
 ## ▶ Play
 
-- **Online:** `https://<your-github-username>.github.io/<repo-name>/` *(after enabling GitHub Pages, see below)*
+- **Online:** [kami-p.github.io/reda-portfolio-rpg](https://kami-p.github.io/reda-portfolio-rpg/)
 - **Locally:** open `index.html` in any modern browser. That's it.
 
 > Tip: **Recruiter Mode** on the title screen skips the game and goes straight to the Trophy Room.
@@ -125,7 +125,7 @@ The title-screen button and the sealed Trophy Room door unlock automatically.
 
 1. Push this folder to a GitHub repository (files at the repository root).
 2. **Settings → Pages → Build and deployment → Source: Deploy from a branch**, branch `main`, folder `/ (root)`.
-3. Wait a minute, then open `https://<username>.github.io/<repo-name>/`.
+3. Wait a minute, then open [kami-p.github.io/reda-portfolio-rpg](https://kami-p.github.io/reda-portfolio-rpg/).
 
 ---
 

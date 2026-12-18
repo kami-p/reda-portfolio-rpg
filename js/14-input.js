@@ -172,3 +172,18 @@ window.addEventListener('resize', () => { resizeBg(); if (battle.phase === 'DODG
     if (want) Music.play(want);
   }
 }, { passive: true }));
+
+/* ---------- Phones: landscape only ----------
+   Android (Chrome, Samsung Internet) can lock the screen to landscape, but only
+   in fullscreen, after a tap. iOS can't: there the rotate screen asks instead. */
+const isTouch = matchMedia('(pointer: coarse)').matches;
+const canLock = !!(document.documentElement.requestFullscreen && screen.orientation && screen.orientation.lock);
+if (canLock) document.body.classList.add('can-lock');
+function goLandscape() {
+  if (!isTouch || !canLock) return;
+  const lock = () => screen.orientation.lock('landscape').catch(() => {});
+  if (document.fullscreenElement) { lock(); return; }
+  document.documentElement.requestFullscreen({ navigationUI: 'hide' }).then(lock).catch(() => {});
+}
+$('rotate-btn').addEventListener('click', goLandscape);
+window.addEventListener('orientationchange', () => setTimeout(() => { resizeBg(); if (battle.phase === 'DODGE') resizeArena(); }, 250));

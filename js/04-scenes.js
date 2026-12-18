@@ -69,6 +69,7 @@ function setTitleIdx(i) {
   TITLE_BTNS.forEach((id, k) => $(id).classList.toggle('selected', titleIdx === k));
 }
 function titleSelect(i) {
+  goLandscape(); // phones: fullscreen + landscape lock where the browser allows it
   if (i === 0) startAct1();
   else if (i === 1) {
     if (actOpen(2)) { setScene('overworld'); enterAct(2); }

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MOHAMED REDA // PORTFOLIO.EXE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/title.css" />
+  <link rel="stylesheet" href="css/overworld.css" />
+  <link rel="stylesheet" href="css/battle.css" />
+  <link rel="stylesheet" href="css/overlays.css" />
+  <link rel="stylesheet" href="css/mobile.css" />
+  <link rel="stylesheet" href="css/modal.css" />
+</head>
+<body>
+  <canvas id="bg-stars"></canvas>
+
+  <!-- TOP BAR -->
+  <header id="top-bar">
+    <div class="bar-group">
+      <button id="btn-recruiter" class="pixel-btn-sm recruiter-highlight" type="button">[ESC: RECRUITER MODE]</button>
+      <button id="btn-sfx" class="pixel-btn-sm" type="button">[SFX: ON]</button>
+      <button id="btn-music" class="pixel-btn-sm" type="button">[MUSIC: ON]</button>
+    </div>
+    <div class="bar-group">
+      <span id="zone-badge">TITLE // LV 1</span>
+      <button id="btn-reset" class="pixel-btn-sm" type="button">[RESET]</button>
+    </div>
+  </header>
+
+  <main id="game-shell">
+
+    <!-- 1. TITLE -->
+    <section id="scene-title" class="scene active">
+      <svg class="title-soul" viewBox="0 0 16 16" aria-hidden="true">
+        <path fill="#FF0000" d="M2 4h3v1h2v1h2V5h2V4h3v4h-1v2h-1v1h-1v1h-1v1H9v1H7v-1H6v-1H5v-1H4v-1H3V8H2V4z"/>
+      </svg>
+      <h1 class="game-title">MOHAMED REDA<br>// PORTFOLIO<span class="exe">.EXE</span></h1>
+      <p class="game-subtitle">DUT Web Design &amp; Digital Marketing · EST Oujda (2025–2026)</p>
+      <p class="title-tagline">"A CV that refused to be boring."</p>
+
+      <div class="title-menu">
+        <button id="btn-start-game" class="ut-choice selected" type="button">
+          <span class="heart-cursor">♥</span>
+          <span id="start-label">ACT 1 — EST OUJDA (~5 min)</span>
+        </button>
+        <button id="btn-title-act2" class="ut-choice" type="button">
+          <span class="heart-cursor">♥</span>
+          <span id="act2-label">ACT 2 — ESAI OUJDA <small class="soon">· COMING SOON</small></span>
+        </button>
+        <button id="btn-title-recruiter" class="ut-choice" type="button">
+          <span class="heart-cursor">♥</span>
+          <span>RECRUITER MODE (Skip to the Projects)</span>
+        </button>
+      </div>
+
+      <p class="press-z">PRESS [Z] OR [ENTER]</p>
+      <p id="title-note" class="title-note" aria-live="polite"></p>
+      <p class="controls-hint">
+        Arrows / WASD to move · Z / Enter / Space to confirm · X / Shift to go back<br />
+        (Mouse &amp; touch work everywhere. Click the floor to walk.)
+      </p>
+    </section>
+
+    <!-- CHAPTER CARD (Deltarune-style) -->
+    <div id="chapter-card" class="chapter-card" aria-hidden="true">
+      <p class="cc-act" id="cc-act">ACT 1</p>
+      <p class="cc-title" id="cc-title">EST OUJDA</p>
+      <p class="cc-sub" id="cc-sub"></p>
+    </div>
+
+    <!-- 2. OVERWORLD -->
+    <section id="scene-overworld" class="scene">
+      <div id="overworld-hud">
+        <div id="hud-objective" style="color: var(--yellow);">NEXT: ENTER RED KITCHEN DOOR</div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <span id="gear-1" class="gear-pill">AJAX BLADE</span>
+          <span id="gear-2" class="gear-pill">SOLO SHIELD</span>
+          <span id="gear-3" class="gear-pill">DETERMINATION</span>
+        </div>
+      </div>
+
+      <div id="overworld-canvas-wrap">
+        <canvas id="overworld-canvas" width="640" height="360"></canvas>
+      </div>
+
+      <div id="overworld-dialogue" class="ut-box">
+        <canvas id="face-canvas" width="36" height="36"></canvas>
+        <div class="ow-dialog-body">
+          <div id="ow-text" class="dialogue-text">* ...</div>
+          <div id="ow-choices"></div>
+          <div id="ow-prompt" class="dialogue-prompt">[Z] INTERACT</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. BATTLE -->
+    <section id="scene-battle" class="scene">
+      <div id="battle-header">
+        <span id="boss-name-label">HIDEOUS PIZZA</span>
+        <div class="enemy-bars">
+          <div class="enemy-hp-wrap">
+            <span id="boss-stats-label" style="color:#aaa;">ATK 6 · DEF 4</span>
+            <span>HP</span>
+            <div class="hp-bar-outer"><div id="boss-hp-fill" class="hp-bar-inner" style="width:100%;"></div></div>
+          </div>
+          <div class="enemy-hp-wrap">
+            <span id="mercy-pct" style="color: var(--yellow);">MERCY 0%</span>
+            <div id="mercy-outer" class="mercy-bar-outer"><div id="mercy-fill" class="mercy-bar-inner"></div></div>
+          </div>
+        </div>
+        <div id="mercy-float" class="float-pop">+25%</div>
+      </div>
+
+      <div id="boss-stage">
+        <canvas id="boss-canvas" width="480" height="180"></canvas>
+        <div id="damage-float" class="float-pop">-35</div>
+        <div id="speech-bubble"></div>
+      </div>
+
+      <div id="battle-arena-wrap">
+        <div id="battle-text-view">
+          <div id="battle-dialogue" class="dialogue-text">* ...</div>
+          <div id="battle-prompt" class="dialogue-prompt">[Z / CLICK]</div>
+        </div>
+
+        <div id="battle-submenu"></div>
+
+        <div id="timing-wrap">
+          <div id="timing-label">PRESS [Z / SPACE / CLICK] ON THE CENTER LINE!</div>
+          <div id="timing-track">
+            <div id="timing-cursor"></div>
+          </div>
+        </div>
+
+        <canvas id="dodge-canvas" width="560" height="220"></canvas>
+      </div>
+
+      <div id="player-stats-row">
+        <span>RECRUITER &nbsp; LV <span id="player-lv">1</span></span>
+        <div class="stat-cluster">
+          <span id="tp-text">TP 0%</span>
+          <div id="tp-bar" class="tp-bar"><div id="tp-fill" class="tp-fill"></div></div>
+          <span>HP</span>
+          <div id="player-hp-bar" class="player-hp-bar"><div id="player-hp-fill" class="player-hp-fill" style="width:100%;"></div></div>
+          <span id="player-hp-text">20 / 20</span>
+        </div>
+      </div>
+
+      <div id="action-buttons">
+        <button class="ut-action" data-act="FIGHT" type="button"><span class="ico">⚔</span><span>FIGHT</span></button>
+        <button class="ut-action" data-act="ACT" type="button"><span class="ico">★</span><span>ACT</span></button>
+        <button class="ut-action" data-act="ITEM" type="button"><span class="ico">☕</span><span>ITEM</span></button>
+        <button class="ut-action" data-act="MERCY" type="button"><span class="ico">✖</span><span>MERCY</span></button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MOBILE CONTROLS -->
+  <div id="mobile-controls" aria-label="Touch Gamepad">
+    <div class="dpad">
+      <div></div>
+      <button class="dpad-btn" data-key="ArrowUp" type="button">▲</button>
+      <div></div>
+      <button class="dpad-btn" data-key="ArrowLeft" type="button">◀</button>
+      <div></div>
+      <button class="dpad-btn" data-key="ArrowRight" type="button">▶</button>
+      <div></div>
+      <button class="dpad-btn" data-key="ArrowDown" type="button">▼</button>
+      <div></div>
+    </div>
+    <div class="ab-wrap">
+      <button class="ab-btn" id="touch-x" type="button">X</button>
+      <button class="ab-btn" id="touch-z" style="border-color:var(--yellow); color:var(--yellow);" type="button">Z</button>
+    </div>
+  </div>
+
+  <!-- FAKEOUT -->
+  <div id="fakeout-overlay">
+    <h2 id="fakeout-title" style="font-family: var(--font-pixel); font-size: clamp(16px, 3vw, 24px); color: #fff; margin-bottom: 14px;">THANK YOU FOR PLAYING</h2>
+    <p id="fakeout-sub" style="font-size: 24px; color: #aaa;">END OF PORTFOLIO</p>
+    <div id="fakeout-credits"></div>
+  </div>
+
+  <!-- ENCOUNTER TRANSITION -->
+  <div id="fade"></div>
+
+  <div id="transition">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="#FF0000" d="M2 4h3v1h2v1h2V5h2V4h3v4h-1v2h-1v1h-1v1h-1v1H9v1H7v-1H6v-1H5v-1H4v-1H3V8H2V4z"/></svg>
+  </div>
+
+  <!-- GAME OVER -->
+  <div id="gameover">
+    <div class="go-title">GAME<br>OVER</div>
+    <div id="go-text" class="dialogue-text"></div>
+    <div class="go-actions">
+      <button id="go-retry" class="pixel-btn-sm recruiter-highlight" type="button">[Z: RETRY BATTLE]</button>
+      <button id="go-hall" class="pixel-btn-sm" type="button">[BACK TO HALL]</button>
+      <button id="go-recruiter" class="pixel-btn-sm" type="button">[RECRUITER MODE]</button>
+    </div>
+  </div>
+
+
+  <!-- MODAL -->
+  <div id="custom-modal">
+    <div class="modal-box">
+      <p id="modal-text" class="dialogue-text" style="margin-bottom: 18px;">* Reset all saved progress?<br>* (The projects will forget you.)</p>
+      <div style="display:flex; justify-content:center; gap:12px;">
+        <button id="modal-confirm" class="pixel-btn-sm recruiter-highlight" type="button">[YES, RESET]</button>
+        <button id="modal-cancel" class="pixel-btn-sm" type="button">[CANCEL]</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/00-helpers.js"></script>
+  <script src="js/01-audio.js"></script>
+  <script src="js/02-save.js"></script>
+  <script src="js/03-bosses.js"></script>
+  <script src="js/04-scenes.js"></script>
+  <script src="js/05-typewriter.js"></script>
+  <script src="js/06-overworld.js"></script>
+  <script src="js/07-trophy-room.js"></script>
+  <script src="js/08-overworld-render.js"></script>
+  <script src="js/09-transitions.js"></script>
+  <script src="js/10-battle-ui.js"></script>
+  <script src="js/11-bullet-hell.js"></script>
+  <script src="js/12-render.js"></script>
+  <script src="js/13-starfield.js"></script>
+  <script src="js/14-input.js"></script>
+  <script src="js/15-main.js"></script>
+</body>
+</html>

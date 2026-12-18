@@ -1,0 +1,6 @@
+/* =========================================================================
+   MODAL
+   ========================================================================= */
+#custom-modal { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85); z-index: 950; display: none; align-items: center; justify-content: center; padding: 20px; }
+#custom-modal.active { display: flex; }
+.modal-box { max-width: 440px; width: 100%; background: #000; border: 4px solid #fff; padding: 20px; text-align: center; }

@@ -121,14 +121,6 @@ The title-screen button and the sealed Trophy Room door unlock automatically.
 
 ---
 
-## 🚀 Deploy on GitHub Pages
-
-1. Push this folder to a GitHub repository (files at the repository root).
-2. **Settings → Pages → Build and deployment → Source: Deploy from a branch**, branch `main`, folder `/ (root)`.
-3. Wait a minute, then open [kami-p.github.io/reda-portfolio-rpg](https://kami-p.github.io/reda-portfolio-rpg/).
-
----
-
 ## 👤 Author
 
 **Mohamed Reda LAAOUJ**: DUT Web Design & Digital Marketing, EST Oujda (Université Mohammed Premier), 2025–2026.
